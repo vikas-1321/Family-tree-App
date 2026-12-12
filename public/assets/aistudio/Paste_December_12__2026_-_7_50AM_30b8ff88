@@ -1,0 +1,390 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relatives Directory (By Generation) — Narasanna Lineage</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'branch-siddappa': '#1F5132',
+        'branch-anjarappa': '#A66321',
+        'branch-lakshmamma': '#2E5B6B',
+        'branch-ajjappa': '#8F4229',
+        'branch-kenchappa': '#4C6B28',
+        'branch-narasappa': '#1B6B5A',
+        'branch-kenchamma': '#6B4E35',
+        'branch-krishnappa': '#3D4F43',
+        'light-primary': '#023A1D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1F5132',
+        'light-on-primary-container': '#C7FED3',
+        'light-secondary': '#815432',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDCC5',
+        'light-on-secondary-container': '#4B2709',
+        'light-tertiary': '#1F3800',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#C9EF9C',
+        'light-on-tertiary-container': '#1E3700',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAF5',
+        'light-on-background': '#181C1A',
+        'light-surface': '#F7FAF5',
+        'light-surface-dim': '#D8DBD6',
+        'light-surface-bright': '#F7FAF5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4EF',
+        'light-surface-container': '#ECEFEA',
+        'light-surface-container-high': '#E6E9E4',
+        'light-surface-container-highest': '#E0E3DF',
+        'light-on-surface': '#181C1A',
+        'light-surface-variant': '#DDE5DB',
+        'light-on-surface-variant': '#414942',
+        'light-outline': '#717971',
+        'light-outline-variant': '#C1C9BF',
+        'light-inverse-surface': '#2D312E',
+        'light-inverse-on-surface': '#EFF2ED',
+        'light-inverse-primary': '#9DD3AA',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#9DD3AA',
+        'dark-on-primary': '#01391C',
+        'dark-primary-container': '#1F5132',
+        'dark-on-primary-container': '#C7FED3',
+        'dark-secondary': '#F6BA91',
+        'dark-on-secondary': '#4B2709',
+        'dark-secondary-container': '#663D1D',
+        'dark-on-secondary-container': '#FFDCC5',
+        'dark-tertiary': '#AED283',
+        'dark-on-tertiary': '#1E3700',
+        'dark-tertiary-container': '#33500F',
+        'dark-on-tertiary-container': '#C9EF9C',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101412',
+        'dark-on-background': '#E0E3DF',
+        'dark-surface': '#101412',
+        'dark-surface-dim': '#101412',
+        'dark-surface-bright': '#363A37',
+        'dark-surface-container-lowest': '#0B0F0D',
+        'dark-surface-container-low': '#181C1A',
+        'dark-surface-container': '#1C211E',
+        'dark-surface-container-high': '#272B28',
+        'dark-surface-container-highest': '#323633',
+        'dark-on-surface': '#E0E3DF',
+        'dark-surface-variant': '#414942',
+        'dark-on-surface-variant': '#C1C9BF',
+        'dark-outline': '#8B938A',
+        'dark-outline-variant': '#414942',
+        'dark-inverse-surface': '#E0E3DF',
+        'dark-inverse-on-surface': '#2D312E',
+        'dark-inverse-primary': '#376847',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Proza Libre"', 'sans-serif'],
+        'body': ['"Proza Libre"', 'sans-serif'],
+        'label': ['"Proza Libre"', 'sans-serif'],
+        'mono': ['"Chivo Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@500&amp;family=Fraunces:opsz,wght@9..144,600&amp;family=Proza+Libre:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="relative min-h-[884px] max-w-[390px] mx-auto bg-light-surface flex flex-col pb-28 px-3.5 pt-4 gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Floating App Shell Header Card -->
+    <header class="relative z-20 rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant px-4 py-3 flex items-center justify-between gap-2 shadow-sm">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <div class="w-9 h-9 rounded-full bg-light-tertiary-container/70 flex items-center justify-center shrink-0 text-light-primary" aria-hidden="true">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">eco</span>
+        </div>
+        <div class="min-w-0">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface truncate">Relatives</h1>
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums truncate">4 GENERATIONS · 8 SHOWN</p>
+        </div>
+      </div>
+
+      <!-- COMPONENT: button-with-icon -->
+      <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm font-label shrink-0 transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">spa</span>
+        <span data-design-text-token="label-sm" class="text-label-sm">Add leaf</span>
+      </button>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-gutter-lg">
+
+      <!-- Searchbar with Integrated Filter Trigger -->
+      <div class="flex flex-col gap-gutter-sm">
+        <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="w-full flex items-center gap-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant pl-gutter-lg pr-1.5 py-1.5 focus-within:border-light-primary">
+          <span class="material-symbols-outlined text-light-on-surface-variant text-[20px] shrink-0" aria-hidden="true">search</span>
+          <input id="relatives-search" type="search" aria-label="Search relatives by name or relation" placeholder="Search name or relation..." class="w-full bg-transparent border-none p-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+          <button id="toggle-filters-btn" type="button" aria-expanded="true" aria-controls="search-filter-drawer" class="inline-flex items-center gap-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container px-3 py-1.5 font-label shrink-0 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-sm" class="text-label-sm" id="active-filter-label">Filters</span>
+          </button>
+        </form>
+
+        <!-- Integrated Filter Strip -->
+        <div id="search-filter-drawer" class="flex items-center gap-gutter-xs overflow-x-auto no-scrollbar py-0.5" aria-label="Filter relatives">
+          <button type="button" data-filter="all" aria-pressed="true" class="rel-filter shrink-0 rounded-full bg-light-primary text-light-on-primary px-3 py-1 font-label text-label-sm">All</button>
+          <button type="button" data-filter="gen1" aria-pressed="false" class="rel-filter shrink-0 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant px-3 py-1 font-label text-label-sm">Gen 1</button>
+          <button type="button" data-filter="gen2" aria-pressed="false" class="rel-filter shrink-0 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant px-3 py-1 font-label text-label-sm">Gen 2</button>
+          <button type="button" data-filter="gen3" aria-pressed="false" class="rel-filter shrink-0 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant px-3 py-1 font-label text-label-sm">Gen 3</button>
+          <button type="button" data-filter="gen4" aria-pressed="false" class="rel-filter shrink-0 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant px-3 py-1 font-label text-label-sm">Gen 4</button>
+          <button type="button" data-filter="living" aria-pressed="false" class="rel-filter shrink-0 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant px-3 py-1 font-label text-label-sm">Living</button>
+        </div>
+      </div>
+
+      <!-- Generation 4 (Your Generation) -->
+      <section class="gen-group flex flex-col gap-gutter-sm" data-gen="gen4">
+        <div class="flex items-center justify-between px-1">
+          <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Your Generation</h2>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary bg-light-tertiary-container/60 px-2.5 py-0.5 rounded-full">GEN 4</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <a href="../member-details/MemberDetails.html" data-group="gen4 living" class="rel-row rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center gap-gutter-md hover:bg-light-surface-container-low transition-colors">
+            <div class="w-12 h-12 rounded-full bg-light-surface-variant text-light-primary flex items-center justify-center shrink-0 font-headline text-title-md">A</div>
+            <div class="min-w-0 flex-1">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">Ananya Narasanna</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">Sister</p>
+            </div>
+            <span class="material-symbols-outlined text-light-on-surface-variant text-[20px]" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <a href="../member-details/MemberDetails.html" data-group="gen4 living" class="rel-row rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center gap-gutter-md hover:bg-light-surface-container-low transition-colors">
+            <div class="w-12 h-12 rounded-full bg-light-surface-variant text-light-primary flex items-center justify-center shrink-0 font-headline text-title-md">S</div>
+            <div class="min-w-0 flex-1">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">Soubhagya</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">1st Cousin · Mysuru</p>
+            </div>
+            <span class="material-symbols-outlined text-light-on-surface-variant text-[20px]" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <a href="../member-details/MemberDetails.html" data-group="gen4 living" class="rel-row rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center gap-gutter-md hover:bg-light-surface-container-low transition-colors">
+            <div class="w-12 h-12 rounded-full bg-light-surface-variant text-light-primary flex items-center justify-center shrink-0 font-headline text-title-md">R</div>
+            <div class="min-w-0 flex-1">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">Ranganath</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">2nd Cousin · Bengaluru</p>
+            </div>
+            <span class="material-symbols-outlined text-light-on-surface-variant text-[20px]" aria-hidden="true">chevron_right</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Generation 3 (Parents & Aunts/Uncles) -->
+      <section class="gen-group flex flex-col gap-gutter-sm" data-gen="gen3">
+        <div class="flex items-center justify-between px-1">
+          <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Parents &amp; Elders</h2>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant bg-light-surface-container px-2.5 py-0.5 rounded-full">GEN 3</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <a href="../member-details/MemberDetails.html" data-group="gen3 living" class="rel-row rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center gap-gutter-md hover:bg-light-surface-container-low transition-colors">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBpsTFGuCJhRNgso2IvntEpP1OlCb6H1X5Udy6Sdbe8p2ahK0-wzTDm9EdGPoRRsjDIW0-IOc6ZZVUSVLMPgL-SD-OklG7L47HcEDjXJpdSkI2YOSpv7leBIHi8sEoMp5IVCZjUxAjIH-UeIOcJ9EA3LA9xy9yZTXWPyVoQPz1fBQP3_FVxOxRWeTEkHmlEWQTLjKbSyySRC6ROcAW_mIbabNRupnFuH2S6gNHNcQu2H7XW20HIEI-hpOh2RQ" alt="Siddappa Narasanna" class="w-12 h-12 rounded-full object-cover shrink-0 border-2 border-branch-kenchappa">
+            <div class="min-w-0 flex-1">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">Siddappa Narasanna</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">Father</p>
+            </div>
+            <span class="material-symbols-outlined text-light-on-surface-variant text-[20px]" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <a href="../member-details/MemberDetails.html" data-group="gen3 living" class="rel-row rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center gap-gutter-md hover:bg-light-surface-container-low transition-colors">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAN1fUPpp573UadKEL5ETJMUhahcETCVKKLmIjNfludSErl9scTb3EK_MgZxPEgbc7uZsefCnn3RRTHC6a9MtqjQ--vuyV2QGFd9ReW00am59Svf5kmMCQdHW-YfwqNIq6STNBHIG3odf0M4UR1s67b3Jg9jUjX-MryDhTxkpJVykRpvZWnMAuwmA4DRiVFBMOGtaodATsj5LEBijsy6yw1KYH7Ub0YwWJfrg5GT7HyaUd1oz9mDfQSx18" alt="Jayamma Narasanna" class="w-12 h-12 rounded-full object-cover shrink-0 border-2 border-branch-siddappa">
+            <div class="min-w-0 flex-1">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">Jayamma Narasanna</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">Mother</p>
+            </div>
+            <span class="material-symbols-outlined text-light-on-surface-variant text-[20px]" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <a href="../member-details/MemberDetails.html" data-group="gen3" class="rel-row rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center gap-gutter-md hover:bg-light-surface-container-low transition-colors">
+            <div class="w-12 h-12 rounded-full bg-light-surface-variant text-light-primary flex items-center justify-center shrink-0 font-headline text-title-md">A</div>
+            <div class="min-w-0 flex-1">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">Anjarappa (Nanjarappa)</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">Uncle · 12 descendants</p>
+            </div>
+            <span class="material-symbols-outlined text-light-on-surface-variant text-[20px]" aria-hidden="true">chevron_right</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Generation 2 & 1 (Grandparents & Roots) -->
+      <section class="gen-group flex flex-col gap-gutter-sm" data-gen="gen2">
+        <div class="flex items-center justify-between px-1">
+          <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Grandparents</h2>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant bg-light-surface-container px-2.5 py-0.5 rounded-full">GEN 2</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <a href="../member-details/MemberDetails.html" data-group="gen2" class="rel-row rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center gap-gutter-md hover:bg-light-surface-container-low transition-colors">
+            <div class="w-12 h-12 rounded-full bg-light-surface-variant text-light-primary flex items-center justify-center shrink-0 font-headline text-title-md">R</div>
+            <div class="min-w-0 flex-1">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">Raghavendra Narasanna</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">Grandfather</p>
+            </div>
+            <span class="material-symbols-outlined text-light-on-surface-variant text-[20px]" aria-hidden="true">chevron_right</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="gen-group flex flex-col gap-gutter-sm" data-gen="gen1">
+        <div class="flex items-center justify-between px-1">
+          <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Family Roots</h2>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary bg-light-secondary-container/70 px-2.5 py-0.5 rounded-full">GEN 1</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <a href="../member-details/MemberDetails.html" data-group="gen1" class="rel-row rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center gap-gutter-md hover:bg-light-surface-container-low transition-colors">
+            <div class="w-12 h-12 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0 font-headline text-title-md">C</div>
+            <div class="min-w-0 flex-1">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">Chikkamurukannappa</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">Great-Grandfather · Root of 8 branches</p>
+            </div>
+            <span class="material-symbols-outlined text-light-on-surface-variant text-[20px]" aria-hidden="true">chevron_right</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Floating Bottom Navigation Pill -->
+    <div class="fixed bottom-5 inset-x-0 max-w-[390px] mx-auto px-3.5 z-30">
+      <nav aria-label="Primary navigation" class="rounded-full bg-light-surface-container-lowest border border-light-outline-variant p-1.5 grid grid-cols-3 gap-1 shadow-md">
+        <a href="../family-tree-home/FamilyTreeHome.html" class="flex items-center justify-center gap-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface py-2.5 px-3 font-label text-body-sm transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_tree</span>
+          <span>Tree</span>
+        </a>
+        <a href="../memories-feed/MemoriesFeed.html" class="flex items-center justify-center gap-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface py-2.5 px-3 font-label text-body-sm transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">photo_library</span>
+          <span>Memories</span>
+        </a>
+        <a href="RelativesDirectoryGen.html" aria-current="page" class="flex items-center justify-center gap-1.5 rounded-full bg-light-primary text-light-on-primary py-2.5 px-3 font-label text-body-sm font-semibold">
+          <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">groups</span>
+          <span>Relatives</span>
+        </a>
+      </nav>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const filters = document.querySelectorAll('.rel-filter');
+      const rows = document.querySelectorAll('.rel-row');
+      const groups = document.querySelectorAll('.gen-group');
+      const searchInput = document.getElementById('relatives-search');
+      const toggleBtn = document.getElementById('toggle-filters-btn');
+      const drawer = document.getElementById('search-filter-drawer');
+      let activeFilter = 'all';
+
+      if (toggleBtn && drawer) {
+        toggleBtn.addEventListener('click', () => {
+          const isHidden = drawer.classList.toggle('hidden');
+          toggleBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+      }
+
+      function applyFilters() {
+        const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        rows.forEach((row) => {
+          const g = row.dataset.group || '';
+          const text = row.textContent.toLowerCase();
+          const matchGroup = activeFilter === 'all' || g.includes(activeFilter);
+          const matchQuery = !query || text.includes(query);
+          row.style.display = (matchGroup && matchQuery) ? 'flex' : 'none';
+        });
+        groups.forEach((group) => {
+          const visibleRows = Array.from(group.querySelectorAll('.rel-row')).some(r => r.style.display !== 'none');
+          group.style.display = visibleRows ? 'flex' : 'none';
+        });
+      }
+
+      filters.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filters.forEach((b) => {
+            b.setAttribute('aria-pressed', 'false');
+            b.className = 'rel-filter shrink-0 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant px-3 py-1 font-label text-label-sm';
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.className = 'rel-filter shrink-0 rounded-full bg-light-primary text-light-on-primary px-3 py-1 font-label text-label-sm';
+          activeFilter = btn.dataset.filter;
+          applyFilters();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilters);
+      }
+    })();
+  </script>
+
+</body></html>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bright_lavender">#FFBA7BCC</color>
+    <color name="pink_mist">#FFE3A0B9</color>
+    <color name="emerald_meadow">#FF31A961</color>
+    <color name="dark_amethyst">#FF3A1961</color>
+    <color name="lime_moss">#FF7EAF1D</color>
+    <color name="celadon">#FFA9E2A2</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

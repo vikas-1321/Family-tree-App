@@ -1,0 +1,284 @@
+{
+  "entities": {
+    "UserSettings": {
+      "title": "UserSettings",
+      "description": "Authenticated user preferences and active family tree pointer.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "User display name." },
+        "kinshipPack": { "type": "string", "enum": ["ENGLISH", "KANNADA", "TELUGU", "TAMIL", "HINDI"] },
+        "homeCity": { "type": "string", "description": "General city/town for Relatives Near Me." },
+        "activeTreeId": { "type": "string", "description": "Currently selected family tree ID." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "displayName", "kinshipPack", "homeCity", "createdAt", "updatedAt"]
+    },
+    "UserPrivateContact": {
+      "title": "UserPrivateContact",
+      "description": "Owner-isolated private PII record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "updatedAt"]
+    },
+    "TreeCodeLookup": {
+      "title": "TreeCodeLookup",
+      "description": "Exact-key cold-start tree discovery mapping from treeCode to treeId.",
+      "type": "object",
+      "properties": {
+        "treeId": { "type": "string" },
+        "familyName": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["treeId", "familyName", "ownerUid", "createdAt"]
+    },
+    "FamilyTree": {
+      "title": "FamilyTree",
+      "description": "Collaborative multiplayer family tree workspace.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "familyName": { "type": "string" },
+        "treeCode": { "type": "string" },
+        "kinshipPack": { "type": "string", "enum": ["ENGLISH", "KANNADA", "TELUGU", "TAMIL", "HINDI"] },
+        "memberUids": { "type": "array", "description": "Bounded list of participating member UIDs." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "familyName", "treeCode", "kinshipPack", "memberUids", "createdAt", "updatedAt"]
+    },
+    "PersonNode": {
+      "title": "PersonNode",
+      "description": "Individual node in the family graph with caretaker governance and optimistic locking.",
+      "type": "object",
+      "properties": {
+        "treeId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "fullName": { "type": "string" },
+        "nickname": { "type": "string" },
+        "gender": { "type": "string", "enum": ["MALE", "FEMALE", "OTHER"] },
+        "birthYear": { "type": "integer" },
+        "birthDateIso": { "type": "string" },
+        "deceased": { "type": "boolean" },
+        "deathDateIso": { "type": "string" },
+        "lunarTithi": { "type": "string" },
+        "city": { "type": "string" },
+        "cityLat": { "type": "number" },
+        "cityLng": { "type": "number" },
+        "bio": { "type": "string" },
+        "avatarColorHex": { "type": "string" },
+        "avatarThumbBase64": { "type": "string" },
+        "contactNote": { "type": "string" },
+        "privacyMode": { "type": "string", "enum": ["TWO_HOPS", "SHARING_CIRCLE", "PRIVATE"] },
+        "sharingCircleIds": { "type": "array" },
+        "createdByUid": { "type": "string" },
+        "caretakerUid": { "type": "string" },
+        "claimedByUid": { "type": "string" },
+        "previousCaretakerUid": { "type": "string" },
+        "claimedAtMillis": { "type": "integer" },
+        "inviteCode": { "type": "string" },
+        "generationHint": { "type": "integer" },
+        "rowVersion": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "treeId", "memberUids", "fullName", "nickname", "gender", "birthYear",
+        "birthDateIso", "deceased", "deathDateIso", "lunarTithi", "city",
+        "cityLat", "cityLng", "bio", "avatarColorHex", "contactNote",
+        "privacyMode", "sharingCircleIds", "createdByUid", "caretakerUid",
+        "claimedByUid", "previousCaretakerUid", "claimedAtMillis", "inviteCode",
+        "generationHint", "rowVersion", "createdAt", "updatedAt"
+      ]
+    },
+    "UnionEdge": {
+      "title": "UnionEdge",
+      "description": "Marriage or partnership union node linking partners and their children.",
+      "type": "object",
+      "properties": {
+        "treeId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "partnerAId": { "type": "string" },
+        "partnerBId": { "type": "string" },
+        "childIds": { "type": "array" },
+        "anniversaryIso": { "type": "string" },
+        "unionType": { "type": "string", "enum": ["MARRIED", "PARTNER", "SEPARATED"] },
+        "createdByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "treeId", "memberUids", "partnerAId", "partnerBId", "childIds",
+        "anniversaryIso", "unionType", "createdByUid", "createdAt", "updatedAt"
+      ]
+    },
+    "FamilyMemory": {
+      "title": "FamilyMemory",
+      "description": "Face-tagged family photo memory and event album entry.",
+      "type": "object",
+      "properties": {
+        "treeId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "title": { "type": "string" },
+        "caption": { "type": "string" },
+        "albumCategory": { "type": "string", "enum": ["WEDDING", "FESTIVAL", "REUNION", "HEIRLOOM", "EVERYDAY"] },
+        "eventDateIso": { "type": "string" },
+        "lunarTithi": { "type": "string" },
+        "photoThumbBase64": { "type": "string" },
+        "taggedPersonIds": { "type": "array" },
+        "sharingCircleId": { "type": "string" },
+        "createdByUid": { "type": "string" },
+        "createdByName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "treeId", "memberUids", "title", "caption", "albumCategory", "eventDateIso",
+        "lunarTithi", "photoThumbBase64", "taggedPersonIds", "sharingCircleId",
+        "createdByUid", "createdByName", "createdAt", "updatedAt"
+      ]
+    },
+    "VoiceStory": {
+      "title": "VoiceStory",
+      "description": "Oral history voice note or Ask-an-Elder prompt.",
+      "type": "object",
+      "properties": {
+        "treeId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "promptText": { "type": "string" },
+        "storyTitle": { "type": "string" },
+        "subjectPersonId": { "type": "string" },
+        "subjectPersonName": { "type": "string" },
+        "status": { "type": "string", "enum": ["PROMPTED", "RECORDED"] },
+        "durationSec": { "type": "integer" },
+        "audioBase64": { "type": "string" },
+        "transcriptNote": { "type": "string" },
+        "createdByUid": { "type": "string" },
+        "createdByName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "treeId", "memberUids", "promptText", "storyTitle", "subjectPersonId",
+        "subjectPersonName", "status", "durationSec", "audioBase64", "transcriptNote",
+        "createdByUid", "createdByName", "createdAt", "updatedAt"
+      ]
+    },
+    "SharingCircle": {
+      "title": "SharingCircle",
+      "description": "Custom family sharing circle extending visibility beyond 2 graph hops.",
+      "type": "object",
+      "properties": {
+        "treeId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "personIds": { "type": "array" },
+        "createdByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "treeId", "memberUids", "name", "description", "personIds",
+        "createdByUid", "createdAt", "updatedAt"
+      ]
+    },
+    "ClaimRequest": {
+      "title": "ClaimRequest",
+      "description": "Profile claim request routed to a node's current caretaker.",
+      "type": "object",
+      "properties": {
+        "treeId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "personId": { "type": "string" },
+        "personName": { "type": "string" },
+        "requesterUid": { "type": "string" },
+        "requesterName": { "type": "string" },
+        "caretakerUid": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "treeId", "memberUids", "personId", "personName", "requesterUid",
+        "requesterName", "caretakerUid", "message", "status", "createdAt", "updatedAt"
+      ]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable family tree governance and activity audit entry.",
+      "type": "object",
+      "properties": {
+        "treeId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "actorUid": { "type": "string" },
+        "actorName": { "type": "string" },
+        "actionType": {
+          "type": "string",
+          "enum": ["CREATE_PERSON", "UPDATE_PERSON", "CLAIM_NODE", "REVOKE_CLAIM", "MERGE_NODES", "ADD_MEMORY", "ADD_STORY", "JOIN_TREE"]
+        },
+        "summary": { "type": "string" },
+        "targetPersonId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "treeId", "memberUids", "actorUid", "actorName", "actionType",
+        "summary", "targetPersonId", "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserSettings" },
+      "description": "Owner-scoped user preferences and active tree pointer."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateContact" },
+      "description": "Owner-isolated PII contact record."
+    },
+    "/treeCodes/{treeCode}": {
+      "schema": { "$ref": "#/entities/TreeCodeLookup" },
+      "description": "Exact-key cold-start lookup mapping family treeCode to treeId."
+    },
+    "/trees/{treeId}": {
+      "schema": { "$ref": "#/entities/FamilyTree" },
+      "description": "Collaborative family tree root document."
+    },
+    "/trees/{treeId}/persons/{personId}": {
+      "schema": { "$ref": "#/entities/PersonNode" },
+      "description": "Family tree person nodes with caretaker ownership and rowVersion."
+    },
+    "/trees/{treeId}/unions/{unionId}": {
+      "schema": { "$ref": "#/entities/UnionEdge" },
+      "description": "Marriage and partnership union nodes linking spouses and children."
+    },
+    "/trees/{treeId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/FamilyMemory" },
+      "description": "Face-tagged shared family album memories."
+    },
+    "/trees/{treeId}/voiceStories/{storyId}": {
+      "schema": { "$ref": "#/entities/VoiceStory" },
+      "description": "Oral history voice notes and Ask-an-Elder prompts."
+    },
+    "/trees/{treeId}/sharingCircles/{circleId}": {
+      "schema": { "$ref": "#/entities/SharingCircle" },
+      "description": "Custom family sharing circles for privacy beyond 2 hops."
+    },
+    "/trees/{treeId}/claimRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/ClaimRequest" },
+      "description": "Profile claim requests awaiting caretaker review."
+    },
+    "/trees/{treeId}/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable activity and governance audit trail."
+    }
+  }
+}

@@ -1,0 +1,635 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- GLOBAL PRIMITIVE HELPERS ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidKinshipPack(pack) {
+      return pack is string && pack in ['ENGLISH', 'KANNADA', 'TELUGU', 'TAMIL', 'HINDI'];
+    }
+
+    function isValidMemberList(members) {
+      return members is list &&
+             members.size() >= 1 &&
+             members.size() <= 50 &&
+             members[0] is string;
+    }
+
+    function isValidStringList(arr, maxLen) {
+      return arr is list &&
+             arr.size() <= maxLen &&
+             (arr.size() == 0 || arr[0] is string);
+    }
+
+    // --- ENTITY VALIDATION BLUEPRINTS ---
+
+    function isValidUserSettings(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
+             isValidKinshipPack(data.kinshipPack) &&
+             data.homeCity is string && data.homeCity.size() <= 80 &&
+             (!('activeTreeId' in data) || data.activeTreeId == null || (data.activeTreeId is string && data.activeTreeId.size() <= 128)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidUserPrivateContact(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             (!('email' in data) || data.email == null || (data.email is string && data.email.size() <= 120)) &&
+             (!('phone' in data) || data.phone == null || (data.phone is string && data.phone.size() <= 30)) &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidTreeCodeLookup(data) {
+      return data.treeId is string && isValidId(data.treeId) &&
+             data.familyName is string && data.familyName.size() >= 1 && data.familyName.size() <= 80 &&
+             data.ownerUid is string && data.ownerUid.size() >= 1 && data.ownerUid.size() <= 128 &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    function isValidTree(data) {
+      return data.ownerUid is string && data.ownerUid.size() >= 1 && data.ownerUid.size() <= 128 &&
+             data.familyName is string && data.familyName.size() >= 1 && data.familyName.size() <= 80 &&
+             data.treeCode is string && data.treeCode.size() >= 4 && data.treeCode.size() <= 24 &&
+             data.treeCode.matches('^[A-Z0-9\\-]+$') &&
+             isValidKinshipPack(data.kinshipPack) &&
+             isValidMemberList(data.memberUids) &&
+             data.ownerUid in data.memberUids &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidPerson(data) {
+      return data.treeId is string && isValidId(data.treeId) &&
+             isValidMemberList(data.memberUids) &&
+             data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 100 &&
+             data.nickname is string && data.nickname.size() <= 60 &&
+             data.gender is string && data.gender in ['MALE', 'FEMALE', 'OTHER'] &&
+             data.birthYear is int && data.birthYear >= 0 && data.birthYear <= 2100 &&
+             data.birthDateIso is string && data.birthDateIso.size() <= 20 &&
+             data.deceased is bool &&
+             data.deathDateIso is string && data.deathDateIso.size() <= 20 &&
+             data.lunarTithi is string && data.lunarTithi.size() <= 60 &&
+             data.city is string && data.city.size() <= 80 &&
+             data.cityLat is number && data.cityLat >= -90 && data.cityLat <= 90 &&
+             data.cityLng is number && data.cityLng >= -180 && data.cityLng <= 180 &&
+             data.bio is string && data.bio.size() <= 500 &&
+             data.avatarColorHex is string && data.avatarColorHex.size() <= 12 &&
+             (!('avatarThumbBase64' in data) || data.avatarThumbBase64 == null || (data.avatarThumbBase64 is string && data.avatarThumbBase64.size() <= 65000)) &&
+             data.contactNote is string && data.contactNote.size() <= 80 &&
+             data.privacyMode is string && data.privacyMode in ['TWO_HOPS', 'SHARING_CIRCLE', 'PRIVATE'] &&
+             isValidStringList(data.sharingCircleIds, 20) &&
+             data.createdByUid is string && data.createdByUid.size() >= 1 && data.createdByUid.size() <= 128 &&
+             data.caretakerUid is string && data.caretakerUid.size() >= 1 && data.caretakerUid.size() <= 128 &&
+             data.claimedByUid is string && data.claimedByUid.size() <= 128 &&
+             data.previousCaretakerUid is string && data.previousCaretakerUid.size() <= 128 &&
+             data.claimedAtMillis is int && data.claimedAtMillis >= 0 &&
+             data.inviteCode is string && data.inviteCode.size() <= 32 &&
+             data.generationHint is int && data.generationHint >= -10 && data.generationHint <= 10 &&
+             data.rowVersion is int && data.rowVersion >= 1 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidUnion(data) {
+      return data.treeId is string && isValidId(data.treeId) &&
+             isValidMemberList(data.memberUids) &&
+             data.partnerAId is string && data.partnerAId.size() >= 1 && data.partnerAId.size() <= 128 &&
+             data.partnerBId is string && data.partnerBId.size() <= 128 &&
+             isValidStringList(data.childIds, 30) &&
+             data.anniversaryIso is string && data.anniversaryIso.size() <= 20 &&
+             data.unionType is string && data.unionType in ['MARRIED', 'PARTNER', 'SEPARATED'] &&
+             data.createdByUid is string && data.createdByUid.size() >= 1 && data.createdByUid.size() <= 128 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidMemory(data) {
+      return data.treeId is string && isValidId(data.treeId) &&
+             isValidMemberList(data.memberUids) &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+             data.caption is string && data.caption.size() <= 500 &&
+             data.albumCategory is string && data.albumCategory in ['WEDDING', 'FESTIVAL', 'REUNION', 'HEIRLOOM', 'EVERYDAY'] &&
+             data.eventDateIso is string && data.eventDateIso.size() <= 20 &&
+             data.lunarTithi is string && data.lunarTithi.size() <= 60 &&
+             data.photoThumbBase64 is string && data.photoThumbBase64.size() <= 120000 &&
+             isValidStringList(data.taggedPersonIds, 25) &&
+             data.sharingCircleId is string && data.sharingCircleId.size() <= 128 &&
+             data.createdByUid is string && data.createdByUid.size() >= 1 && data.createdByUid.size() <= 128 &&
+             data.createdByName is string && data.createdByName.size() >= 1 && data.createdByName.size() <= 80 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidVoiceStory(data) {
+      return data.treeId is string && isValidId(data.treeId) &&
+             isValidMemberList(data.memberUids) &&
+             data.promptText is string && data.promptText.size() >= 1 && data.promptText.size() <= 240 &&
+             data.storyTitle is string && data.storyTitle.size() >= 1 && data.storyTitle.size() <= 120 &&
+             data.subjectPersonId is string && data.subjectPersonId.size() >= 1 && data.subjectPersonId.size() <= 128 &&
+             data.subjectPersonName is string && data.subjectPersonName.size() >= 1 && data.subjectPersonName.size() <= 100 &&
+             data.status is string && data.status in ['PROMPTED', 'RECORDED'] &&
+             data.durationSec is int && data.durationSec >= 0 && data.durationSec <= 3600 &&
+             data.audioBase64 is string && data.audioBase64.size() <= 350000 &&
+             data.transcriptNote is string && data.transcriptNote.size() <= 500 &&
+             data.createdByUid is string && data.createdByUid.size() >= 1 && data.createdByUid.size() <= 128 &&
+             data.createdByName is string && data.createdByName.size() >= 1 && data.createdByName.size() <= 80 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidSharingCircle(data) {
+      return data.treeId is string && isValidId(data.treeId) &&
+             isValidMemberList(data.memberUids) &&
+             data.name is string && data.name.size() >= 1 && data.name.size() <= 60 &&
+             data.description is string && data.description.size() <= 200 &&
+             isValidStringList(data.personIds, 50) &&
+             data.createdByUid is string && data.createdByUid.size() >= 1 && data.createdByUid.size() <= 128 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidClaimRequest(data) {
+      return data.treeId is string && isValidId(data.treeId) &&
+             isValidMemberList(data.memberUids) &&
+             data.personId is string && data.personId.size() >= 1 && data.personId.size() <= 128 &&
+             data.personName is string && data.personName.size() >= 1 && data.personName.size() <= 100 &&
+             data.requesterUid is string && data.requesterUid.size() >= 1 && data.requesterUid.size() <= 128 &&
+             data.requesterName is string && data.requesterName.size() >= 1 && data.requesterName.size() <= 80 &&
+             data.caretakerUid is string && data.caretakerUid.size() >= 1 && data.caretakerUid.size() <= 128 &&
+             data.message is string && data.message.size() <= 240 &&
+             data.status is string && data.status in ['PENDING', 'APPROVED', 'REJECTED'] &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidAuditLog(data) {
+      return data.treeId is string && isValidId(data.treeId) &&
+             isValidMemberList(data.memberUids) &&
+             data.actorUid is string && data.actorUid.size() >= 1 && data.actorUid.size() <= 128 &&
+             data.actorName is string && data.actorName.size() >= 1 && data.actorName.size() <= 80 &&
+             data.actionType is string && data.actionType in [
+               'CREATE_PERSON', 'UPDATE_PERSON', 'CLAIM_NODE', 'REVOKE_CLAIM',
+               'MERGE_NODES', 'ADD_MEMORY', 'UPDATE_MEMORY', 'DELETE_MEMORY',
+               'ADD_STORY', 'UPDATE_STORY', 'DELETE_STORY', 'JOIN_TREE'
+             ] &&
+             data.summary is string && data.summary.size() >= 1 && data.summary.size() <= 240 &&
+             data.targetPersonId is string && data.targetPersonId.size() <= 128 &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    // --- 1. USERS & PRIVATE PII ---
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+      allow list: if false;
+
+      allow create: if isSignedIn() &&
+                       isValidId(userId) &&
+                       request.auth.uid == userId &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().keys().hasAll(['userId', 'displayName', 'kinshipPack', 'homeCity', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'displayName', 'kinshipPack', 'homeCity', 'activeTreeId', 'createdAt', 'updatedAt']) &&
+                       isValidUserSettings(incoming());
+
+      allow update: if isSignedIn() &&
+                       isValidId(userId) &&
+                       request.auth.uid == userId &&
+                       isValidUserSettings(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'kinshipPack', 'homeCity', 'activeTreeId', 'updatedAt']);
+
+      allow delete: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+
+      match /private/{docId} {
+        allow get: if isSignedIn() && isValidId(userId) && isValidId(docId) && request.auth.uid == userId;
+        allow list: if isSignedIn() && request.auth.uid == userId;
+
+        allow create: if isSignedIn() &&
+                         isValidId(userId) && isValidId(docId) &&
+                         request.auth.uid == userId &&
+                         incoming().userId == request.auth.uid &&
+                         incoming().keys().hasAll(['userId', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'email', 'phone', 'updatedAt']) &&
+                         isValidUserPrivateContact(incoming());
+
+        allow update: if isSignedIn() &&
+                         isValidId(userId) && isValidId(docId) &&
+                         request.auth.uid == userId &&
+                         isValidUserPrivateContact(incoming()) &&
+                         incoming().userId == existing().userId &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['email', 'phone', 'updatedAt']);
+
+        allow delete: if isSignedIn() && isValidId(userId) && isValidId(docId) && request.auth.uid == userId;
+      }
+    }
+
+    // --- 2. TREE CODE DISCOVERY (Exact Get Only, Zero Enumeration) ---
+    match /treeCodes/{treeCode} {
+      allow get: if isSignedIn() && isValidId(treeCode);
+      allow list: if false;
+
+      allow create: if isSignedIn() &&
+                       isValidId(treeCode) &&
+                       incoming().ownerUid == request.auth.uid &&
+                       incoming().keys().hasAll(['treeId', 'familyName', 'ownerUid', 'createdAt']) &&
+                       incoming().keys().hasOnly(['treeId', 'familyName', 'ownerUid', 'createdAt']) &&
+                       isValidTreeCodeLookup(incoming());
+
+      allow update: if false;
+      allow delete: if isSignedIn() && isValidId(treeCode) && existing().ownerUid == request.auth.uid;
+    }
+
+    // --- 3. FAMILY TREES & COLLABORATIVE SUBCOLLECTIONS ---
+    match /trees/{treeId} {
+      allow get: if isSignedIn() && isValidId(treeId) && request.auth.uid in existing().memberUids;
+      allow list: if isSignedIn() && request.auth.uid in resource.data.memberUids;
+
+      allow create: if isSignedIn() &&
+                       isValidId(treeId) &&
+                       incoming().ownerUid == request.auth.uid &&
+                       request.auth.uid in incoming().memberUids &&
+                       incoming().keys().hasAll(['ownerUid', 'familyName', 'treeCode', 'kinshipPack', 'memberUids', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['ownerUid', 'familyName', 'treeCode', 'kinshipPack', 'memberUids', 'createdAt', 'updatedAt']) &&
+                       isValidTree(incoming());
+
+      allow update: if isSignedIn() &&
+                       isValidId(treeId) &&
+                       isValidTree(incoming()) &&
+                       incoming().ownerUid == existing().ownerUid &&
+                       incoming().treeCode == existing().treeCode &&
+                       incoming().createdAt == existing().createdAt && (
+                         // Action 1: Existing member updates tree settings or member list
+                         (request.auth.uid in existing().memberUids &&
+                          incoming().diff(existing()).affectedKeys().hasOnly(['familyName', 'kinshipPack', 'memberUids', 'updatedAt'])) ||
+                         // Action 2: New family member joins via valid treeCode lookup
+                         (!(request.auth.uid in existing().memberUids) &&
+                          incoming().memberUids.hasAll(existing().memberUids) &&
+                          request.auth.uid in incoming().memberUids &&
+                          incoming().memberUids.size() == existing().memberUids.size() + 1 &&
+                          incoming().diff(existing()).affectedKeys().hasOnly(['memberUids', 'updatedAt']))
+                       );
+
+      allow delete: if isSignedIn() && isValidId(treeId) && existing().ownerUid == request.auth.uid;
+
+      // 3a. PERSONS
+      match /persons/{personId} {
+        allow get: if isSignedIn() && isValidId(treeId) && isValidId(personId) && request.auth.uid in existing().memberUids;
+        allow list: if isSignedIn() && request.auth.uid in resource.data.memberUids;
+
+        allow create: if isSignedIn() &&
+                         isValidId(treeId) && isValidId(personId) &&
+                         incoming().treeId == treeId &&
+                         incoming().createdByUid == request.auth.uid &&
+                         request.auth.uid in incoming().memberUids &&
+                         incoming().keys().hasAll([
+                           'treeId', 'memberUids', 'fullName', 'nickname', 'gender', 'birthYear',
+                           'birthDateIso', 'deceased', 'deathDateIso', 'lunarTithi', 'city',
+                           'cityLat', 'cityLng', 'bio', 'avatarColorHex', 'contactNote',
+                           'privacyMode', 'sharingCircleIds', 'createdByUid', 'caretakerUid',
+                           'claimedByUid', 'previousCaretakerUid', 'claimedAtMillis', 'inviteCode',
+                           'generationHint', 'rowVersion', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'treeId', 'memberUids', 'fullName', 'nickname', 'gender', 'birthYear',
+                           'birthDateIso', 'deceased', 'deathDateIso', 'lunarTithi', 'city',
+                           'cityLat', 'cityLng', 'bio', 'avatarColorHex', 'avatarThumbBase64', 'contactNote',
+                           'privacyMode', 'sharingCircleIds', 'createdByUid', 'caretakerUid',
+                           'claimedByUid', 'previousCaretakerUid', 'claimedAtMillis', 'inviteCode',
+                           'generationHint', 'rowVersion', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidPerson(incoming()) &&
+                         exists(/databases/$(database)/documents/trees/$(treeId)) &&
+                         request.auth.uid in get(/databases/$(database)/documents/trees/$(treeId)).data.memberUids;
+
+        allow update: if isSignedIn() &&
+                         isValidId(treeId) && isValidId(personId) &&
+                         isValidPerson(incoming()) &&
+                         incoming().treeId == existing().treeId &&
+                         incoming().createdByUid == existing().createdByUid &&
+                         incoming().createdAt == existing().createdAt && (
+                           // Action 1: Caretaker, Claimed Owner, or Deceased Ancestor Co-editor updates profile
+                           ((request.auth.uid == existing().caretakerUid ||
+                             request.auth.uid == existing().claimedByUid ||
+                             (existing().deceased == true && request.auth.uid in existing().memberUids)) &&
+                            incoming().diff(existing()).affectedKeys().hasOnly([
+                              'fullName', 'nickname', 'gender', 'birthYear', 'birthDateIso',
+                              'deceased', 'deathDateIso', 'lunarTithi', 'city', 'cityLat', 'cityLng',
+                              'bio', 'avatarColorHex', 'avatarThumbBase64', 'contactNote',
+                              'privacyMode', 'sharingCircleIds', 'inviteCode', 'generationHint',
+                              'memberUids', 'rowVersion', 'updatedAt'
+                            ])) ||
+                           // Action 2: Atomic Claim Transfer ("This is me")
+                           (request.auth.uid in existing().memberUids &&
+                            existing().claimedByUid == '' &&
+                            incoming().claimedByUid == request.auth.uid &&
+                            incoming().caretakerUid == request.auth.uid &&
+                            incoming().previousCaretakerUid == existing().caretakerUid &&
+                            incoming().diff(existing()).affectedKeys().hasOnly([
+                              'claimedByUid', 'caretakerUid', 'previousCaretakerUid',
+                              'claimedAtMillis', 'rowVersion', 'updatedAt'
+                            ])) ||
+                           // Action 3: Caretaker Approves Claim Request on Behalf of Requester
+                           (request.auth.uid == existing().caretakerUid &&
+                            existing().claimedByUid == '' &&
+                            incoming().claimedByUid != '' &&
+                            incoming().caretakerUid == incoming().claimedByUid &&
+                            incoming().previousCaretakerUid == existing().caretakerUid &&
+                            incoming().diff(existing()).affectedKeys().hasOnly([
+                              'claimedByUid', 'caretakerUid', 'previousCaretakerUid',
+                              'claimedAtMillis', 'rowVersion', 'updatedAt'
+                            ])) ||
+                           // Action 4: 24-Hour Revoke Guardrail by Previous Caretaker
+                           (request.auth.uid == existing().previousCaretakerUid &&
+                            existing().claimedByUid != '' &&
+                            incoming().claimedByUid == '' &&
+                            incoming().caretakerUid == existing().previousCaretakerUid &&
+                            incoming().previousCaretakerUid == '' &&
+                            incoming().claimedAtMillis == 0 &&
+                            incoming().diff(existing()).affectedKeys().hasOnly([
+                              'claimedByUid', 'caretakerUid', 'previousCaretakerUid',
+                              'claimedAtMillis', 'rowVersion', 'updatedAt'
+                            ])) ||
+                           // Action 5: Member list sync by existing tree member
+                           (request.auth.uid in existing().memberUids &&
+                            incoming().diff(existing()).affectedKeys().hasOnly(['memberUids', 'updatedAt']))
+                         );
+
+        allow delete: if isSignedIn() &&
+                         isValidId(treeId) && isValidId(personId) &&
+                         (request.auth.uid == existing().caretakerUid || request.auth.uid == existing().createdByUid);
+      }
+
+      // 3b. UNIONS
+      match /unions/{unionId} {
+        allow get: if isSignedIn() && isValidId(treeId) && isValidId(unionId) && request.auth.uid in existing().memberUids;
+        allow list: if isSignedIn() && request.auth.uid in resource.data.memberUids;
+
+        allow create: if isSignedIn() &&
+                         isValidId(treeId) && isValidId(unionId) &&
+                         incoming().treeId == treeId &&
+                         incoming().createdByUid == request.auth.uid &&
+                         request.auth.uid in incoming().memberUids &&
+                         incoming().keys().hasAll([
+                           'treeId', 'memberUids', 'partnerAId', 'partnerBId', 'childIds',
+                           'anniversaryIso', 'unionType', 'createdByUid', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'treeId', 'memberUids', 'partnerAId', 'partnerBId', 'childIds',
+                           'anniversaryIso', 'unionType', 'createdByUid', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidUnion(incoming()) &&
+                         exists(/databases/$(database)/documents/trees/$(treeId)) &&
+                         request.auth.uid in get(/databases/$(database)/documents/trees/$(treeId)).data.memberUids;
+
+        allow update: if isSignedIn() &&
+                         isValidId(treeId) && isValidId(unionId) &&
+                         isValidUnion(incoming()) &&
+                         incoming().treeId == existing().treeId &&
+                         incoming().createdByUid == existing().createdByUid &&
+                         incoming().createdAt == existing().createdAt &&
+                         request.auth.uid in existing().memberUids &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'partnerAId', 'partnerBId', 'childIds', 'anniversaryIso', 'unionType', 'memberUids', 'updatedAt'
+                         ]);
+
+        allow delete: if isSignedIn() &&
+                         isValidId(treeId) && isValidId(unionId) &&
+                         request.auth.uid in existing().memberUids;
+      }
+
+      // 3c. MEMORIES (Face-Tagged Shared Albums)
+      match /memories/{memoryId} {
+        allow get: if isSignedIn() && isValidId(treeId) && isValidId(memoryId) && request.auth.uid in existing().memberUids;
+        allow list: if isSignedIn() && request.auth.uid in resource.data.memberUids;
+
+        allow create: if isSignedIn() &&
+                         isValidId(treeId) && isValidId(memoryId) &&
+                         incoming().treeId == treeId &&
+                         incoming().createdByUid == request.auth.uid &&
+                         request.auth.uid in incoming().memberUids &&
+                         incoming().keys().hasAll([
+                           'treeId', 'memberUids', 'title', 'caption', 'albumCategory', 'eventDateIso',
+                           'lunarTithi', 'photoThumbBase64', 'taggedPersonIds', 'sharingCircleId',
+                           'createdByUid', 'createdByName', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'treeId', 'memberUids', 'title', 'caption', 'albumCategory', 'eventDateIso',
+                           'lunarTithi', 'photoThumbBase64', 'taggedPersonIds', 'sharingCircleId',
+                           'createdByUid', 'createdByName', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidMemory(incoming()) &&
+                         exists(/databases/$(database)/documents/trees/$(treeId)) &&
+                         request.auth.uid in get(/databases/$(database)/documents/trees/$(treeId)).data.memberUids;
+
+        allow update: if isSignedIn() &&
+                         isValidId(treeId) && isValidId(memoryId) &&
+                         isValidMemory(incoming()) &&
+                         incoming().treeId == existing().treeId &&
+                         incoming().createdByUid == existing().createdByUid &&
+                         incoming().createdAt == existing().createdAt && (
+                           ((request.auth.uid == existing().createdByUid ||
+                             (exists(/databases/$(database)/documents/trees/$(treeId)) &&
+                              get(/databases/$(database)/documents/trees/$(treeId)).data.ownerUid == request.auth.uid)) &&
+                            incoming().diff(existing()).affectedKeys().hasOnly([
+                              'title', 'caption', 'albumCategory', 'eventDateIso', 'lunarTithi',
+                              'photoThumbBase64', 'taggedPersonIds', 'sharingCircleId', 'memberUids', 'updatedAt'
+                            ])) ||
+                           (request.auth.uid in existing().memberUids &&
+                            incoming().diff(existing()).affectedKeys().hasOnly(['taggedPersonIds', 'memberUids', 'updatedAt']))
+                         );
+
+        allow delete: if isSignedIn() &&
+                         isValidId(treeId) && isValidId(memoryId) && (
+                           request.auth.uid == existing().createdByUid ||
+                           (exists(/databases/$(database)/documents/trees/$(treeId)) &&
+                            get(/databases/$(database)/documents/trees/$(treeId)).data.ownerUid == request.auth.uid)
+                         );
+      }
+
+      // 3d. VOICE STORIES (Oral Histories & Ask-an-Elder Prompts)
+      match /voiceStories/{storyId} {
+        allow get: if isSignedIn() && isValidId(treeId) && isValidId(storyId) && request.auth.uid in existing().memberUids;
+        allow list: if isSignedIn() && request.auth.uid in resource.data.memberUids;
+
+        allow create: if isSignedIn() &&
+                         isValidId(treeId) && isValidId(storyId) &&
+                         incoming().treeId == treeId &&
+                         incoming().createdByUid == request.auth.uid &&
+                         request.auth.uid in incoming().memberUids &&
+                         incoming().keys().hasAll([
+                           'treeId', 'memberUids', 'promptText', 'storyTitle', 'subjectPersonId',
+                           'subjectPersonName', 'status', 'durationSec', 'audioBase64', 'transcriptNote',
+                           'createdByUid', 'createdByName', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'treeId', 'memberUids', 'promptText', 'storyTitle', 'subjectPersonId',
+                           'subjectPersonName', 'status', 'durationSec', 'audioBase64', 'transcriptNote',
+                           'createdByUid', 'createdByName', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidVoiceStory(incoming()) &&
+                         exists(/databases/$(database)/documents/trees/$(treeId)) &&
+                         request.auth.uid in get(/databases/$(database)/documents/trees/$(treeId)).data.memberUids;
+
+        allow update: if isSignedIn() &&
+                         isValidId(treeId) && isValidId(storyId) &&
+                         isValidVoiceStory(incoming()) &&
+                         incoming().treeId == existing().treeId &&
+                         incoming().createdByUid == existing().createdByUid &&
+                         incoming().createdAt == existing().createdAt &&
+                         request.auth.uid in existing().memberUids && (
+                           // Action 1: Record audio answer to a prompted story
+                           (existing().status == 'PROMPTED' &&
+                            incoming().status == 'RECORDED' &&
+                            incoming().diff(existing()).affectedKeys().hasOnly([
+                              'status', 'durationSec', 'audioBase64', 'transcriptNote', 'storyTitle', 'updatedAt'
+                            ])) ||
+                           // Action 2: Creator or tree owner full edit (title, prompt, subject, transcript, or audio re-record)
+                           ((request.auth.uid == existing().createdByUid ||
+                             (exists(/databases/$(database)/documents/trees/$(treeId)) &&
+                              get(/databases/$(database)/documents/trees/$(treeId)).data.ownerUid == request.auth.uid)) &&
+                            incoming().diff(existing()).affectedKeys().hasOnly([
+                              'promptText', 'storyTitle', 'subjectPersonId', 'subjectPersonName',
+                              'status', 'durationSec', 'audioBase64', 'transcriptNote', 'memberUids', 'updatedAt'
+                            ])) ||
+                           // Action 3: Tree member sync
+                           (incoming().diff(existing()).affectedKeys().hasOnly([
+                              'memberUids', 'updatedAt'
+                           ]))
+                         );
+
+        allow delete: if isSignedIn() &&
+                         isValidId(treeId) && isValidId(storyId) && (
+                           request.auth.uid == existing().createdByUid ||
+                           (exists(/databases/$(database)/documents/trees/$(treeId)) &&
+                            get(/databases/$(database)/documents/trees/$(treeId)).data.ownerUid == request.auth.uid)
+                         );
+      }
+
+      // 3e. SHARING CIRCLES
+      match /sharingCircles/{circleId} {
+        allow get: if isSignedIn() && isValidId(treeId) && isValidId(circleId) && request.auth.uid in existing().memberUids;
+        allow list: if isSignedIn() && request.auth.uid in resource.data.memberUids;
+
+        allow create: if isSignedIn() &&
+                         isValidId(treeId) && isValidId(circleId) &&
+                         incoming().treeId == treeId &&
+                         incoming().createdByUid == request.auth.uid &&
+                         request.auth.uid in incoming().memberUids &&
+                         incoming().keys().hasAll([
+                           'treeId', 'memberUids', 'name', 'description', 'personIds',
+                           'createdByUid', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'treeId', 'memberUids', 'name', 'description', 'personIds',
+                           'createdByUid', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidSharingCircle(incoming()) &&
+                         exists(/databases/$(database)/documents/trees/$(treeId)) &&
+                         request.auth.uid in get(/databases/$(database)/documents/trees/$(treeId)).data.memberUids;
+
+        allow update: if isSignedIn() &&
+                         isValidId(treeId) && isValidId(circleId) &&
+                         isValidSharingCircle(incoming()) &&
+                         incoming().treeId == existing().treeId &&
+                         incoming().createdByUid == existing().createdByUid &&
+                         incoming().createdAt == existing().createdAt &&
+                         request.auth.uid in existing().memberUids &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'name', 'description', 'personIds', 'memberUids', 'updatedAt'
+                         ]);
+
+        allow delete: if isSignedIn() &&
+                         isValidId(treeId) && isValidId(circleId) &&
+                         request.auth.uid == existing().createdByUid;
+      }
+
+      // 3f. CLAIM REQUESTS (Terminal State Locked once APPROVED / REJECTED)
+      match /claimRequests/{requestId} {
+        allow get: if isSignedIn() && isValidId(treeId) && isValidId(requestId) && request.auth.uid in existing().memberUids;
+        allow list: if isSignedIn() && request.auth.uid in resource.data.memberUids;
+
+        allow create: if isSignedIn() &&
+                         isValidId(treeId) && isValidId(requestId) &&
+                         incoming().treeId == treeId &&
+                         incoming().requesterUid == request.auth.uid &&
+                         incoming().status == 'PENDING' &&
+                         request.auth.uid in incoming().memberUids &&
+                         incoming().keys().hasAll([
+                           'treeId', 'memberUids', 'personId', 'personName', 'requesterUid',
+                           'requesterName', 'caretakerUid', 'message', 'status', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'treeId', 'memberUids', 'personId', 'personName', 'requesterUid',
+                           'requesterName', 'caretakerUid', 'message', 'status', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidClaimRequest(incoming()) &&
+                         exists(/databases/$(database)/documents/trees/$(treeId)) &&
+                         request.auth.uid in get(/databases/$(database)/documents/trees/$(treeId)).data.memberUids;
+
+        allow update: if isSignedIn() &&
+                         isValidId(treeId) && isValidId(requestId) &&
+                         isValidClaimRequest(incoming()) &&
+                         existing().status == 'PENDING' &&
+                         request.auth.uid == existing().caretakerUid &&
+                         incoming().treeId == existing().treeId &&
+                         incoming().requesterUid == existing().requesterUid &&
+                         incoming().personId == existing().personId &&
+                         incoming().caretakerUid == existing().caretakerUid &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().status in ['APPROVED', 'REJECTED'] &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+
+        allow delete: if isSignedIn() &&
+                         isValidId(treeId) && isValidId(requestId) &&
+                         request.auth.uid == existing().requesterUid &&
+                         existing().status == 'PENDING';
+      }
+
+      // 3g. AUDIT LOGS (Append-Only Immutable History)
+      match /auditLogs/{logId} {
+        allow get: if isSignedIn() && isValidId(treeId) && isValidId(logId) && request.auth.uid in existing().memberUids;
+        allow list: if isSignedIn() && request.auth.uid in resource.data.memberUids;
+
+        allow create: if isSignedIn() &&
+                         isValidId(treeId) && isValidId(logId) &&
+                         incoming().treeId == treeId &&
+                         incoming().actorUid == request.auth.uid &&
+                         request.auth.uid in incoming().memberUids &&
+                         incoming().keys().hasAll([
+                           'treeId', 'memberUids', 'actorUid', 'actorName',
+                           'actionType', 'summary', 'targetPersonId', 'createdAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'treeId', 'memberUids', 'actorUid', 'actorName',
+                           'actionType', 'summary', 'targetPersonId', 'createdAt'
+                         ]) &&
+                         isValidAuditLog(incoming()) &&
+                         exists(/databases/$(database)/documents/trees/$(treeId)) &&
+                         request.auth.uid in get(/databases/$(database)/documents/trees/$(treeId)).data.memberUids;
+
+        allow update, delete: if false;
+      }
+    }
+  }
+}

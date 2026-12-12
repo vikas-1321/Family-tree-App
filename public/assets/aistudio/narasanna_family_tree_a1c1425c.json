@@ -1,0 +1,615 @@
+{
+  "root": {
+    "name": "Narasanna",
+    "generation": 1,
+    "spouse": null,
+    "children": [
+      {
+        "name": "Eerappa",
+        "generation": 2,
+        "spouse": null,
+        "children": [
+          {
+            "name": "Chikkamurukannappa",
+            "aliases": [
+              "Tikmurukanna"
+            ],
+            "generation": 3,
+            "spouse": "Kenchamma",
+            "notes": "Had 8 children (6 sons, 2 daughters)",
+            "children": [
+              {
+                "name": "Siddappa",
+                "relation_order": "1st Son",
+                "generation": 4,
+                "marriages": [
+                  {
+                    "spouse": "Ammanni",
+                    "order": 1,
+                    "children": [
+                      {
+                        "name": "Maranna",
+                        "generation": 5,
+                        "spouse": "Lakshmamma",
+                        "children": [
+                          {
+                            "name": "Kumari",
+                            "generation": 6,
+                            "spouse": "Ranganath",
+                            "children": []
+                          },
+                          {
+                            "name": "Suma",
+                            "generation": 6,
+                            "spouse": "Anil",
+                            "cross_marriage_note": "Son of Suvarnamma",
+                            "children": []
+                          },
+                          {
+                            "name": "Shashi",
+                            "generation": 6,
+                            "spouse": "Rama",
+                            "children": []
+                          },
+                          {
+                            "name": "Mahesh",
+                            "aliases": [
+                              "Manu"
+                            ],
+                            "generation": 6,
+                            "spouse": "Rekha",
+                            "children": []
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Suvarnamma",
+                        "generation": 5,
+                        "spouse": null,
+                        "children": [
+                          {
+                            "name": "Vani",
+                            "generation": 6,
+                            "spouse": null,
+                            "children": []
+                          },
+                          {
+                            "name": "Anil",
+                            "generation": 6,
+                            "spouse": "Suma",
+                            "cross_marriage_note": "Daughter of Maranna",
+                            "children": []
+                          },
+                          {
+                            "name": "Sunil",
+                            "generation": 6,
+                            "spouse": null,
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "spouse": "Jayamma",
+                    "aliases": [
+                      "Jayajji"
+                    ],
+                    "order": 2,
+                    "children": [
+                      {
+                        "name": "Manjula",
+                        "generation": 5,
+                        "spouse": "Ramu",
+                        "children": [
+                          {
+                            "name": "Babu",
+                            "aliases": [
+                              "Devababu"
+                            ],
+                            "generation": 6,
+                            "spouse": null,
+                            "children": []
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Prakash",
+                        "generation": 5,
+                        "spouse": "Deceased",
+                        "notes": "No children",
+                        "children": []
+                      },
+                      {
+                        "name": "Mamatha",
+                        "generation": 5,
+                        "spouse": "Devaraj",
+                        "children": []
+                      },
+                      {
+                        "name": "Manjamma",
+                        "aliases": [
+                          "Shout Manjakka"
+                        ],
+                        "generation": 5,
+                        "notes": "Mentioned as Jayamma's daughter in the same branch",
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "Anjarappa",
+                "aliases": [
+                  "Nanjarappa"
+                ],
+                "relation_order": "2nd Son",
+                "generation": 4,
+                "spouse": "Rajamma",
+                "children": [
+                  {
+                    "name": "Sarojamma",
+                    "generation": 5,
+                    "spouse": "T. L. Ranganath",
+                    "cross_marriage_note": "Son of Lakshmamma & Thammanna",
+                    "children": []
+                  },
+                  {
+                    "name": "Murukannappa",
+                    "aliases": [
+                      "Mookannappa"
+                    ],
+                    "generation": 5,
+                    "spouse": "Kanaka",
+                    "notes": "2 children (names unknown)",
+                    "children": []
+                  },
+                  {
+                    "name": "Shanthakumar",
+                    "aliases": [
+                      "Shanthanna"
+                    ],
+                    "generation": 5,
+                    "spouse": null,
+                    "children": [
+                      {
+                        "name": "Asha",
+                        "generation": 6,
+                        "spouse": "Babu",
+                        "children": []
+                      },
+                      {
+                        "name": "Kiran",
+                        "generation": 6,
+                        "spouse": null,
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "Ajjappa",
+                "relation_order": "3rd Son",
+                "generation": 4,
+                "spouse": "Gangamma",
+                "children": [
+                  {
+                    "name": "Unknown (1st Daughter)",
+                    "generation": 5,
+                    "spouse": null,
+                    "location": "Sira",
+                    "children": [
+                      {
+                        "name": "Surendra",
+                        "generation": 6,
+                        "children": []
+                      },
+                      {
+                        "name": "Narendra",
+                        "generation": 6,
+                        "children": []
+                      },
+                      {
+                        "name": "Raghavendra",
+                        "generation": 6,
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Shanthamma",
+                    "generation": 5,
+                    "spouse": "Ramu",
+                    "children": [
+                      {
+                        "name": "Madhu",
+                        "generation": 6,
+                        "children": []
+                      },
+                      {
+                        "name": "Praveen",
+                        "generation": 6,
+                        "spouse": null,
+                        "children": [
+                          {
+                            "name": "Bhanu",
+                            "generation": 7,
+                            "children": []
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Sudha",
+                        "generation": 6,
+                        "marital_status": "Unmarried",
+                        "children": []
+                      },
+                      {
+                        "name": "Nataraj",
+                        "generation": 6,
+                        "marital_status": "Unmarried",
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Savithramma",
+                    "generation": 5,
+                    "spouse": "Srinivas",
+                    "cross_marriage_note": "Son of Lakshmamma & Thammanna",
+                    "children": [
+                      {
+                        "name": "Bhavya",
+                        "generation": 6,
+                        "spouse": "Siddappa",
+                        "children": []
+                      },
+                      {
+                        "name": "Chandrika",
+                        "generation": 6,
+                        "location": "Madhugiri",
+                        "children": []
+                      },
+                      {
+                        "name": "Harish",
+                        "generation": 6,
+                        "location": "Tumakuru",
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Hariyanna",
+                    "generation": 5,
+                    "children": []
+                  },
+                  {
+                    "name": "Devanath",
+                    "generation": 5,
+                    "spouse": "Kavitha",
+                    "children": [
+                      {
+                        "name": "Priyanka",
+                        "generation": 6,
+                        "relation_order": "Eldest",
+                        "children": []
+                      },
+                      {
+                        "name": "Ambika",
+                        "generation": 6,
+                        "children": []
+                      },
+                      {
+                        "name": "Deepika",
+                        "generation": 6,
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Harinath",
+                    "generation": 5,
+                    "spouse": "Pushpa",
+                    "children": [
+                      {
+                        "name": "Unknown (Daughter)",
+                        "generation": 6,
+                        "notes": "Studying BAMS/BSMS",
+                        "children": []
+                      },
+                      {
+                        "name": "Hrithik",
+                        "generation": 6,
+                        "children": [
+                          {
+                            "name": "Harshitha",
+                            "generation": 7,
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "Narasappa",
+                "aliases": [
+                  "Arasappa"
+                ],
+                "relation_order": "4th Son",
+                "generation": 4,
+                "spouse": "Govindamma",
+                "children": [
+                  {
+                    "name": "Thippeswamy",
+                    "generation": 5,
+                    "spouse": "Renukamma",
+                    "children": [
+                      {
+                        "name": "Radhika",
+                        "aliases": [
+                          "Baby"
+                        ],
+                        "generation": 6,
+                        "spouse": "Unknown (starts with H)",
+                        "notes": "2 children",
+                        "children": []
+                      },
+                      {
+                        "name": "Anil",
+                        "generation": 6,
+                        "spouse": null,
+                        "children": []
+                      },
+                      {
+                        "name": "Unknown (2nd Son)",
+                        "generation": 6,
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Ramanjinappa",
+                    "generation": 5,
+                    "spouse": "Renukamma",
+                    "cross_marriage_note": "Daughter of Kenchamma & Siddappa",
+                    "children": [
+                      {
+                        "name": "Niveditha",
+                        "generation": 6,
+                        "children": []
+                      },
+                      {
+                        "name": "Ajay",
+                        "generation": 6,
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "Kenchappa",
+                "relation_order": "5th Son",
+                "generation": 4,
+                "spouse": "Marakka",
+                "children": [
+                  {
+                    "name": "Ramanjinamma",
+                    "generation": 5,
+                    "children": []
+                  },
+                  {
+                    "name": "Chidananda",
+                    "generation": 5,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "name": "Lakshmamma",
+                "relation_order": "1st Daughter",
+                "generation": 4,
+                "spouse": "Thammanna",
+                "notes": "2nd wife of Thammanna",
+                "children": [
+                  {
+                    "name": "Srinivas",
+                    "generation": 5,
+                    "spouse": "Savithramma",
+                    "cross_marriage_note": "Daughter of Ajjappa",
+                    "children": [
+                      {
+                        "name": "Bhavya",
+                        "generation": 6,
+                        "spouse": "Siddappa",
+                        "children": []
+                      },
+                      {
+                        "name": "Chandrika",
+                        "generation": 6,
+                        "location": "Madhugiri",
+                        "children": []
+                      },
+                      {
+                        "name": "Harish",
+                        "generation": 6,
+                        "location": "Tumakuru",
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "name": "T. L. Ranganath",
+                    "generation": 5,
+                    "spouse": "Sarojamma",
+                    "cross_marriage_note": "Daughter of Anjarappa",
+                    "children": []
+                  },
+                  {
+                    "name": "Anusuyamma",
+                    "generation": 5,
+                    "location": "Tumakuru",
+                    "children": [
+                      {
+                        "name": "Pawan",
+                        "generation": 6,
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Radhakrishna",
+                    "generation": 5,
+                    "spouse": "Soubhagya",
+                    "children": [
+                      {
+                        "name": "Rakesh",
+                        "generation": 6,
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "Kenchamma",
+                "relation_order": "2nd Daughter",
+                "generation": 4,
+                "spouse": "Siddappa",
+                "children": [
+                  {
+                    "name": "Unknown (1st Daughter)",
+                    "generation": 5,
+                    "notes": "Deceased",
+                    "children": []
+                  },
+                  {
+                    "name": "Mariyamma",
+                    "generation": 5,
+                    "spouse": "Nagaraju",
+                    "children": []
+                  },
+                  {
+                    "name": "Parvathamma",
+                    "generation": 5,
+                    "spouse": "Shivakumar",
+                    "cross_marriage_note": "Son of Krishnappa & Kamalamma",
+                    "children": [
+                      {
+                        "name": "Anusha",
+                        "generation": 6,
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Srinivas",
+                    "generation": 5,
+                    "spouse": null,
+                    "notes": "1 son, 1 daughter (names unknown)",
+                    "children": []
+                  },
+                  {
+                    "name": "Renukamma",
+                    "generation": 5,
+                    "spouse": "Ramanjinappa",
+                    "cross_marriage_note": "Son of Narasappa & Govindamma",
+                    "children": [
+                      {
+                        "name": "Niveditha",
+                        "generation": 6,
+                        "children": []
+                      },
+                      {
+                        "name": "Ajay",
+                        "generation": 6,
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Ramakrishna",
+                    "aliases": [
+                      "Ramu"
+                    ],
+                    "generation": 5,
+                    "spouse": null,
+                    "notes": "1 son (name unknown)",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "name": "Krishnappa",
+                "aliases": [
+                  "Kittanna",
+                  "Kitte"
+                ],
+                "relation_order": "6th Son",
+                "generation": 4,
+                "spouse": "Kamalamma",
+                "children": [
+                  {
+                    "name": "Shivakumar",
+                    "generation": 5,
+                    "spouse": "Parvathamma",
+                    "cross_marriage_note": "Daughter of Kenchamma & Siddappa",
+                    "children": [
+                      {
+                        "name": "Anusha",
+                        "generation": 6,
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Manjunatha",
+                    "generation": 5,
+                    "spouse": "Nagamma",
+                    "children": []
+                  }
+                ],
+                "associated_names_mentioned": [
+                  "Nagesha",
+                  "Dinesh"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Puttappa",
+            "generation": 3,
+            "spouse": "Gutti",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "inter_branch_marriages": [
+    {
+      "spouse_1": "Suma (Maranna's daughter)",
+      "spouse_2": "Anil (Suvarnamma's son)"
+    },
+    {
+      "spouse_1": "T. L. Ranganath (Lakshmamma's son)",
+      "spouse_2": "Sarojamma (Anjarappa's daughter)"
+    },
+    {
+      "spouse_1": "Srinivas (Lakshmamma's son)",
+      "spouse_2": "Savithramma (Ajjappa's daughter)"
+    },
+    {
+      "spouse_1": "Ramanjinappa (Narasappa's son)",
+      "spouse_2": "Renukamma (Kenchamma's daughter)"
+    },
+    {
+      "spouse_1": "Shivakumar (Krishnappa's son)",
+      "spouse_2": "Parvathamma (Kenchamma's daughter)"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">KinRoot</string>
+    <string name="tagline_heritage">Every generation, one living tree</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="sign_in_subtitle">Collaboratively build your extended family tree, discover regional kinship titles, and preserve voices across generations.</string>
+    <string name="tab_tree">Family Tree</string>
+    <string name="tab_memories">Memories</string>
+    <string name="tab_directory">Relatives</string>
+    <string name="recenter_on_me">Re-center on Me</string>
+    <string name="create_family_tree">Start a Family Tree</string>
+    <string name="join_family_tree">Join with Tree Code</string>
+    <string name="claim_this_is_me">This is me</string>
+    <string name="revoke_claim_24h">Revert Claim (24h Guardrail)</string>
+    <string name="invite_relative">Invite Relative</string>
+    <string name="merge_duplicate">Merge Duplicate</string>
+    <string name="ask_an_elder">Ask an Elder</string>
+    <string name="add_memory">Add Photo Memory</string>
+    <string name="record_voice_story">Record Voice Story</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="family_hub_title">Family Governance &amp; Hub</string>
+</resources>
